@@ -153,7 +153,7 @@ def footer(lang="zh"):
 
 PAGES = {}
 
-PAGES["index"] = ("新聚發建設｜台中北屯建設公司・聚社區電梯透天", "新聚發建設是台中北屯區的建設公司。第一個作品「聚社區」是全新完工的電梯透天新成屋，附電動車充電樁，步行約 3 分鐘到太原車站。", """
+PAGES["index"] = ("新聚發建設｜台中北屯建設公司・聚社區電梯透天", "新聚發建設是台中北屯區的建設公司。第一個作品「聚社區」是全新完工的電梯透天新成屋，停車位預留可設置充電樁，步行約 3 分鐘到太原車站。", """
 <figure class="full"><img src="assets/garden_day.jpg" alt="聚社區 社區巷道與松樹庭園" width="1800" height="1134"></figure>
 <section class="intro"><div class="wrap narrow stack">
 <p class="eyebrow">台中北屯｜建設公司</p><h1>聚，一家人的日常。</h1><p class="jp">家族が集う、いつもの日々。</p>
@@ -165,7 +165,7 @@ PAGES["index"] = ("新聚發建設｜台中北屯建設公司・聚社區電梯�
 <p>台中北屯・電梯透天別墅・全新完工。<br>步行約 3 分鐘到太原車站。</p>
 <a class="btn" href="works.html">看聚社區</a></div></div></section>""")
 
-PAGES["works"] = ("聚社區｜台中北屯電梯透天新成屋・太原車站・店面｜新聚發建設", "聚社區位於台中市北屯區北安街，全新完工電梯透天別墅（新成屋），設電動車充電樁，5 房 6 衛含 3 間套房、一樓平面雙車位、約 6 米面寬。步行約 3 分鐘到太原車站，臨 10 米路店面可開業。價格歡迎洽詢。", """
+PAGES["works"] = ("聚社區｜台中北屯電梯透天新成屋・太原車站・店面｜新聚發建設", "聚社區位於台中市北屯區北安街，全新完工電梯透天別墅（新成屋），停車位預留可設置充電樁，5 房 6 衛含 3 間套房、一樓平面雙車位、約 6 米面寬。步行約 3 分鐘到太原車站，臨 10 米路店面可開業。價格歡迎洽詢。", """
 <figure class="full"><img src="assets/entrance.jpg" alt="聚社區 社區入口與庭園" width="1800" height="1078"></figure>
 <section class="intro"><div class="wrap narrow stack">
 <p class="eyebrow">作品 01｜台中市北屯區北安街</p><h1>聚社區</h1>
@@ -180,34 +180,32 @@ PAGES["works"] = ("聚社區｜台中北屯電梯透天新成屋・太原車站�
 </div><p class="cap">以上皆為實景拍攝</p></div></section>
 
 <section><div class="wrap stack" style="gap:32px">
-<div class="stack narrow"><p class="eyebrow">目前在售</p><h2>店鋪 2 戶・住宅 2 戶</h2><p>價格歡迎洽詢。</p></div>
+<div class="stack narrow"><p class="eyebrow">目前在售｜地主保留戶</p><h2>A 戶型・D 戶型</h2><p>建坪約 100～110 坪。價格歡迎洽詢。坪數以權狀及合約為準。</p></div>
 <div class="units">
-<div class="unit"><p class="tag">臨 10 米路｜店鋪・可開業</p><p class="no">10 號</p><p class="num">地坪約 33 坪・建坪約 100 坪</p></div>
-<div class="unit"><p class="tag">臨 10 米路｜店鋪・可開業</p><p class="no">8 號</p><p class="num">地坪約 25 坪・建坪約 100 坪</p></div>
-<div class="unit"><p class="tag">社區內｜住宅</p><p class="no">6-3 號</p><p class="num">地坪約 42 坪・建坪約 113 坪</p></div>
-<div class="unit"><p class="tag">社區內｜住宅</p><p class="no">2-1 號</p><p class="num">地坪約 40 坪・建坪約 112 坪</p></div>
+<div class="unit"><p class="tag">臨 10 米路｜店鋪・可開業</p><p class="no">A 戶型</p><p class="num">店鋪 2 戶</p></div>
+<div class="unit"><p class="tag">社區內｜住宅</p><p class="no">D 戶型</p><p class="num">住宅 2 戶</p></div>
 </div>
 <dl class="spec">
 <div><dt>格局</dt><dd>5 房 6 衛（含 3 間套房）</dd></div>
 <div><dt>樓層</dt><dd>地上 5 層＋屋突</dd></div>
 <div><dt>車位</dt><dd>一樓平面雙車位</dd></div>
-<div><dt>設備</dt><dd>電梯・電動車充電樁</dd></div>
+<div><dt>設備</dt><dd>電梯・預留可設置充電樁</dd></div>
 </dl></div></section>
 
 <section><div class="wrap feature" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-<a class="unit" href="plans.html" style="text-decoration:none"><p class="tag">D2 戶型｜1F～屋頂</p><p class="no">格局圖 →</p><p>點圖可放大</p></a>
+<a class="unit" href="plans.html" style="text-decoration:none"><p class="tag">D 戶型｜1F～屋頂</p><p class="no">格局圖 →</p><p>點圖可放大</p></a>
 <a class="unit" href="renders.html" style="text-decoration:none"><p class="tag">模擬示意</p><p class="no">3D 外觀圖 →</p><p>店鋪與社區內住宅</p></a>
 <a class="unit" href="3d/" style="text-decoration:none"><p class="tag">模擬示意</p><p class="no">3D 環繞看屋 →</p><p>拖曳旋轉・白天夜晚切換</p></a>
 </div></section>
 
 <section><div class="wrap stack" style="gap:24px">
 <div class="stack narrow"><p class="eyebrow">位置</p><h2>離車站近，離家人也近。</h2>
-<p>太原車站步行約 3 分鐘｜高鐵台中站搭台鐵約 15 分鐘｜學區：北屯國小・三光國中</p></div>
+<p>太原車站步行約 3 分鐘｜高鐵台中站約 18 分鐘（步行＋台鐵）｜台北約 1.5 小時｜學區：北屯國小・三光國中</p></div>
 <figure style="margin:0"><picture><source media="(max-width:720px)" srcset="assets/map_tall.jpg"><img src="assets/map_wide.jpg" alt="聚社區位置圖：太原車站、三光國中、北屯國小、北屯市場、74 快速道路、老人復健綜合醫院" width="1920" height="1080" loading="lazy"></picture><figcaption class="cap">位置示意圖，非實際比例｜地圖資料 © OpenStreetMap 貢獻者｜時間為約略值</figcaption></figure></div></section>
 
 <section><div class="wrap narrow stack" style="gap:0">
 <details class="fold"><summary>完整規格</summary><div><dl class="spec" style="grid-template-columns:1fr">
-<div><dt>面寬</dt><dd>約 6 米</dd></div><div><dt>電梯</dt><dd>永大電梯</dd></div><div><dt>衛浴</dt><dd>TOTO</dd></div><div><dt>建材</dt><dd>大理石</dd></div>
+<div><dt>面寬</dt><dd>約 6 米</dd></div><div><dt>電梯</dt><dd>永大電梯</dd></div><div><dt>衛浴</dt><dd>TOTO</dd></div><div><dt>建材</dt><dd>花崗岩</dd></div>
 <div><dt>建築設計</dt><dd>嵐建築師事務所</dd></div></dl></div></details>
 <details class="fold"><summary>生活機能</summary><div><dl class="spec" style="grid-template-columns:1fr">
 <div><dt>74 快速道路</dt><dd>開車約 7 分鐘</dd></div>
@@ -215,13 +213,13 @@ PAGES["works"] = ("聚社區｜台中北屯電梯透天新成屋・太原車站�
 <div><dt>Costco 北台中店</dt><dd>開車約 10 分鐘</dd></div>
 <div><dt>漢神洲際百貨</dt><dd>開車約 15 分鐘</dd></div>
 <div><dt>商圈</dt><dd>太原路・昌平路・北屯路</dd></div></dl></div></details>
-<details class="fold"><summary>常見問題</summary><div><dl class="faq"><dt>是新成屋嗎？</dt><dd>是。聚社區已全新完工，可以預約直接看實屋。</dd><dt>有電動車充電樁嗎？</dt><dd>有。聚社區設有電動車充電樁，一樓為平面雙車位。</dd><dt>店面可以做生意嗎？</dt><dd>臨 10 米路的 8 號、10 號為店鋪，可開業，適合店住合一。</dd><dt>學區是哪裡？</dt><dd>北屯國小、三光國中（北興里全里劃入學區）。</dd><dt>價格多少？</dt><dd>價格歡迎洽詢，請用 LINE 聯絡：tim0108。</dd></dl></div></details>
+<details class="fold"><summary>常見問題</summary><div><dl class="faq"><dt>是新成屋嗎？</dt><dd>是。聚社區已全新完工，可以預約直接看實屋。</dd><dt>有電動車充電樁嗎？</dt><dd>停車位預留可設置電動車充電樁（依各品牌規格，由屋主自行安裝），一樓為平面雙車位。</dd><dt>店面可以做生意嗎？</dt><dd>A 戶型臨 10 米路，為店鋪，可開業，適合店住合一。</dd><dt>學區是哪裡？</dt><dd>北屯國小、三光國中（北興里全里劃入學區）。</dd><dt>價格多少？</dt><dd>價格歡迎洽詢，請用 LINE 聯絡：tim0108。</dd></dl></div></details>
 </div></section>""")
 
 
-PAGES["plans"] = ("格局圖｜聚社區 D2 戶型 5 房 6 衛電梯透天｜新聚發建設", "聚社區 D2 戶型格局圖：1 樓雙車位、5 房 6 衛含 3 間套房、地上 5 層＋屋突。點圖可放大，格局以合約圖說為準。", """
+PAGES["plans"] = ("格局圖｜聚社區 D 戶型 5 房 6 衛電梯透天｜新聚發建設", "聚社區 D 戶型格局圖：1 樓雙車位、5 房 6 衛含 3 間套房、地上 5 層＋屋突。點圖可放大，格局以合約圖說為準。", """
 <section><div class="wrap narrow stack" style="gap:16px">
-<p class="eyebrow">聚社區｜D2 戶型</p><h1>格局圖</h1>
+<p class="eyebrow">聚社區｜D 戶型</p><h1>格局圖</h1>
 <p>點圖片可以開大圖，手機可用兩指放大。</p>
 <p class="note">格局圖以合約圖說為準。家具配置為示意。</p></div></section>
 <section style="padding-top:0"><div class="wrap narrow zoom">
@@ -282,7 +280,7 @@ WORKS_LD = {"@context": "https://schema.org", "@type": "Residence", "name": "聚
             "geo": {"@type": "GeoCoordinates", "latitude": 24.163694, "longitude": 120.698094}}
 
 
-FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{'@type': 'Question', 'name': '聚社區在哪裡？', 'acceptedAnswer': {'@type': 'Answer', 'text': '台中市北屯區北安街（北興里），步行約 3 分鐘到台鐵太原車站，搭台鐵約 15 分鐘到高鐵台中站，開車約 7 分鐘上 74 快速道路。'}}, {'@type': 'Question', 'name': '是新成屋嗎？', 'acceptedAnswer': {'@type': 'Answer', 'text': '是。聚社區已全新完工，可以預約直接看實屋。'}}, {'@type': 'Question', 'name': '有電動車充電樁嗎？', 'acceptedAnswer': {'@type': 'Answer', 'text': '有。聚社區設有電動車充電樁，一樓為平面雙車位。'}}, {'@type': 'Question', 'name': '店面可以做生意嗎？', 'acceptedAnswer': {'@type': 'Answer', 'text': '臨 10 米路的 8 號、10 號為店鋪，可開業，適合店住合一。'}}, {'@type': 'Question', 'name': '學區是哪裡？', 'acceptedAnswer': {'@type': 'Answer', 'text': '北屯國小、三光國中（北興里全里劃入學區）。'}}, {'@type': 'Question', 'name': '價格多少？', 'acceptedAnswer': {'@type': 'Answer', 'text': '價格歡迎洽詢，請用 LINE 聯絡：tim0108。'}}]}
+FAQ_LD = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{'@type': 'Question', 'name': '聚社區在哪裡？', 'acceptedAnswer': {'@type': 'Answer', 'text': '台中市北屯區北安街（北興里），步行約 3 分鐘到台鐵太原車站，約 18 分鐘到高鐵台中站（步行＋台鐵），約 1.5 小時到台北，開車約 7 分鐘上 74 快速道路。'}}, {'@type': 'Question', 'name': '是新成屋嗎？', 'acceptedAnswer': {'@type': 'Answer', 'text': '是。聚社區已全新完工，可以預約直接看實屋。'}}, {'@type': 'Question', 'name': '有電動車充電樁嗎？', 'acceptedAnswer': {'@type': 'Answer', 'text': '停車位預留可設置電動車充電樁（依各品牌規格，由屋主自行安裝），一樓為平面雙車位。'}}, {'@type': 'Question', 'name': '店面可以做生意嗎？', 'acceptedAnswer': {'@type': 'Answer', 'text': 'A 戶型臨 10 米路，為店鋪，可開業，適合店住合一。'}}, {'@type': 'Question', 'name': '學區是哪裡？', 'acceptedAnswer': {'@type': 'Answer', 'text': '北屯國小、三光國中（北興里全里劃入學區）。'}}, {'@type': 'Question', 'name': '價格多少？', 'acceptedAnswer': {'@type': 'Answer', 'text': '價格歡迎洽詢，請用 LINE 聯絡：tim0108。'}}]}
 
 KEYWORDS = "台中,北屯,北屯區,台中透天,北屯透天,電梯透天,透天別墅,新成屋,北屯新成屋,太原車站,太原車站透天,北屯店面,店住合一,充電樁,電動車,雙車位,三光國中,北屯國小,新聚發建設,聚社區,台中 一戸建て,新築,太原駅"
 
