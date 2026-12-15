@@ -16,14 +16,10 @@ UI = {
 }
 
 UNITS = {
-    "en": [("Faces 10 m road｜Shop・business use permitted", "No. 10", "Land approx. 33 ping・Floor area approx. 100 ping"),
-           ("Faces 10 m road｜Shop・business use permitted", "No. 8", "Land approx. 25 ping・Floor area approx. 100 ping"),
-           ("Inside the community｜Residence", "No. 6-3", "Land approx. 42 ping・Floor area approx. 113 ping"),
-           ("Inside the community｜Residence", "No. 2-1", "Land approx. 40 ping・Floor area approx. 112 ping")],
-    "ja": [("10m道路に面する｜店舗・営業可", "10号", "土地 約33坪・延床 約100坪"),
-           ("10m道路に面する｜店舗・営業可", "8号", "土地 約25坪・延床 約100坪"),
-           ("コミュニティ内｜住宅", "6-3号", "土地 約42坪・延床 約113坪"),
-           ("コミュニティ内｜住宅", "2-1号", "土地 約40坪・延床 約112坪")],
+    "en": [("Faces 10 m road｜Shop・business use permitted", "Type A", "2 shop units"),
+           ("Inside the community｜Residence", "Type D", "2 residences")],
+    "ja": [("10m道路に面する｜店舗・営業可", "Aタイプ", "店舗2戸"),
+           ("コミュニティ内｜住宅", "Dタイプ", "住宅2戸")],
 }
 
 
@@ -44,7 +40,7 @@ T = {"en": {}, "ja": {}}
 
 # ---------- EN ----------
 T["en"]["index"] = ("Sinjufa Construction｜Taichung Beitun Developer・Ju Residence Elevator Townhouses",
-    "Sinjufa Construction is a residential developer in Beitun, Taichung. Our first project, Ju Residence, is a newly completed elevator townhouse community with EV charging, approx. 3 minutes' walk from Taiyuan Station.", """
+    "Sinjufa Construction is a residential developer in Beitun, Taichung. Our first project, Ju Residence, is a newly completed elevator townhouse community with EV-charger-ready parking, approx. 3 minutes' walk from Taiyuan Station.", """
 <figure class="full"><img src="assets/garden_day.jpg" alt="Ju Residence lane and pine garden" width="1800" height="1134"></figure>
 <section class="intro"><div class="wrap narrow stack">
 <p class="eyebrow">Beitun, Taichung｜Residential Developer</p><h1>Ju — everyday life, together.</h1>
@@ -57,7 +53,7 @@ T["en"]["index"] = ("Sinjufa Construction｜Taichung Beitun Developer・Ju Resid
 <a class="btn" href="works.html">View Ju Residence</a></div></div></section>""")
 
 T["en"]["works"] = ("Ju Residence｜New Elevator Townhouses near Taiyuan Station, Beitun, Taichung｜Sinjufa",
-    "Ju Residence, Beian St., Beitun District, Taichung: newly completed 5-storey elevator townhouses with EV charging, 5 bedrooms / 6 bathrooms (3 en-suites), 2 ground-floor parking spaces. Approx. 3 minutes' walk to Taiyuan Station. Shop units on a 10 m road.", f"""
+    "Ju Residence, Beian St., Beitun District, Taichung: newly completed 5-storey elevator townhouses with EV-charger-ready parking, 5 bedrooms / 6 bathrooms (3 en-suites), 2 ground-floor parking spaces. Approx. 3 minutes' walk to Taiyuan Station. Shop units on a 10 m road.", f"""
 <figure class="full"><img src="assets/entrance.jpg" alt="Ju Residence entrance and garden" width="1800" height="1078"></figure>
 <section class="intro"><div class="wrap narrow stack">
 <p class="eyebrow">Project 01｜Beian St., Beitun District, Taichung</p><h1>Ju Residence</h1>
@@ -69,28 +65,28 @@ T["en"]["works"] = ("Ju Residence｜New Elevator Townhouses near Taiyuan Station
 <figure><img src="assets/lane_day.jpg" alt="Lane by day" width="1800" height="1350" loading="lazy"></figure>
 </div><p class="cap">All actual photos</p></div></section>
 <section><div class="wrap stack" style="gap:32px">
-<div class="stack narrow"><p class="eyebrow">Available now</p><h2>2 shops・2 residences</h2><p>Please contact us for prices. 1 ping ≈ 3.3 m².</p></div>
+<div class="stack narrow"><p class="eyebrow">Available now｜Landowner-reserved units</p><h2>Type A・Type D</h2><p>Floor area approx. 100–110 ping. Please contact us for prices. 1 ping ≈ 3.3 m². Areas per title deed and contract.</p></div>
 <div class="units">{units_html("en")}</div>
-<dl class="spec">{spec_html([("Layout","5 bed / 6 bath (3 en-suites)"),("Floors","5 floors + roof structure"),("Parking","2 spaces, ground floor"),("Facilities","Elevator・EV charger")])}</dl></div></section>
+<dl class="spec">{spec_html([("Layout","5 bed / 6 bath (3 en-suites)"),("Floors","5 floors + roof structure"),("Parking","2 spaces, ground floor"),("Facilities","Elevator・EV-charger-ready")])}</dl></div></section>
 <section><div class="wrap feature" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-<a class="unit" href="plans.html" style="text-decoration:none"><p class="tag">Type D2｜1F to roof</p><p class="no">Floor plans →</p><p>Tap to enlarge</p></a>
+<a class="unit" href="plans.html" style="text-decoration:none"><p class="tag">Type D｜1F to roof</p><p class="no">Floor plans →</p><p>Tap to enlarge</p></a>
 <a class="unit" href="renders.html" style="text-decoration:none"><p class="tag">Illustrative</p><p class="no">3D images →</p><p>Shops and residences</p></a>
 <a class="unit" href="../3d/?lang=en" style="text-decoration:none"><p class="tag">Illustrative</p><p class="no">3D 360° view →</p><p>Drag to rotate・Day and night</p></a>
 </div></section>
 <section><div class="wrap stack" style="gap:24px">
 <div class="stack narrow"><p class="eyebrow">Location</p><h2>Close to the station, close to family.</h2>
-<p>Taiyuan Station: approx. 3 min walk｜Taichung HSR Station: approx. 15 min by train｜Schools: Beitun Elementary・Sanguang Junior High</p></div>
+<p>Taiyuan Station: approx. 3 min walk｜Taichung HSR Station: approx. 18 min (walk + train)｜Taipei: approx. 1.5 hours｜Schools: Beitun Elementary・Sanguang Junior High</p></div>
 <figure style="margin:0"><picture><source media="(max-width:720px)" srcset="assets/map_tall.jpg"><img src="assets/map_wide.jpg" alt="Location map" width="1920" height="1080" loading="lazy"></picture><figcaption class="cap">Illustrative map, not to scale｜Map data © OpenStreetMap contributors｜Times are approximate</figcaption></figure></div></section>
 <section><div class="wrap narrow stack" style="gap:0">
-<details class="fold"><summary>Full specifications</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("Frontage","approx. 6 m"),("Elevator","Yungtay"),("Bathrooms","TOTO"),("Materials","Marble"),("Architect","嵐建築師事務所")])}</dl></div></details>
+<details class="fold"><summary>Full specifications</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("Frontage","approx. 6 m"),("Elevator","Yungtay"),("Bathrooms","TOTO"),("Materials","Granite"),("Architect","嵐建築師事務所")])}</dl></div></details>
 <details class="fold"><summary>Nearby</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("Expressway 74","approx. 7 min drive"),("Taichung Municipal Geriatric Rehabilitation Hospital (run by China Medical University)","approx. 10 min drive"),("Costco North Taichung","approx. 10 min drive"),("Hanshin Department Store, Taichung","approx. 15 min drive"),("Shopping streets","Taiyuan Rd.・Changping Rd.・Beitun Rd.")])}</dl></div></details>
-<details class="fold"><summary>FAQ</summary><div><dl class="faq"><dt>Is it newly built?</dt><dd>Yes. Ju Residence is completed and you can book a viewing of the actual homes.</dd><dt>Is there EV charging?</dt><dd>Yes. EV charging is provided, with 2 parking spaces on the ground floor.</dd><dt>Can the shops be used for business?</dt><dd>Nos. 8 and 10, facing the 10 m road, are shop units where business use is permitted.</dd><dt>How much?</dt><dd>Please contact us on LINE: tim0108.</dd></dl></div></details>
+<details class="fold"><summary>FAQ</summary><div><dl class="faq"><dt>Is it newly built?</dt><dd>Yes. Ju Residence is completed and you can book a viewing of the actual homes.</dd><dt>Is there EV charging?</dt><dd>Parking spaces are prepared for EV charger installation (installed by the owner, to suit each brand). 2 parking spaces on the ground floor.</dd><dt>Can the shops be used for business?</dt><dd>Type A units, facing the 10 m road, are shop units where business use is permitted.</dd><dt>How much?</dt><dd>Please contact us on LINE: tim0108.</dd></dl></div></details>
 </div></section>""")
 
-T["en"]["plans"] = ("Floor Plans｜Ju Residence Type D2, 5 Bed 6 Bath｜Sinjufa",
-    "Ju Residence Type D2 floor plans: 2 ground-floor parking spaces, 5 bedrooms / 6 bathrooms, 5 floors + roof. Tap to enlarge. Contract drawings prevail.", f"""
+T["en"]["plans"] = ("Floor Plans｜Ju Residence Type D, 5 Bed 6 Bath｜Sinjufa",
+    "Ju Residence Type D floor plans: 2 ground-floor parking spaces, 5 bedrooms / 6 bathrooms, 5 floors + roof. Tap to enlarge. Contract drawings prevail.", f"""
 <section><div class="wrap narrow stack" style="gap:16px">
-<p class="eyebrow">Ju Residence｜Type D2</p><h1>Floor plans</h1>
+<p class="eyebrow">Ju Residence｜Type D</p><h1>Floor plans</h1>
 <p>Tap an image to open it full size. On a phone, pinch to zoom.</p>
 <p class="note">Contract drawings prevail. Furniture is illustrative.</p></div></section>
 <section style="padding-top:0"><div class="wrap narrow zoom">
@@ -139,7 +135,7 @@ T["en"]["service"] = ("After-Sales Service｜Sinjufa Construction, Taichung",
 
 # ---------- JA ----------
 T["ja"]["index"] = ("新聚發建設｜台中・北屯の住宅デベロッパー・聚社區 エレベーター付き一戸建て",
-    "新聚發建設は台中市北屯区の住宅デベロッパーです。第一弾「聚社區」は新築のエレベーター付き一戸建て、EV充電設備付き、太原駅から徒歩約3分。", """
+    "新聚發建設は台中市北屯区の住宅デベロッパーです。第一弾「聚社區」は新築のエレベーター付き一戸建て、EV充電器設置可能、太原駅から徒歩約3分。", """
 <figure class="full"><img src="assets/garden_day.jpg" alt="聚社區の路地と松の庭" width="1800" height="1134"></figure>
 <section class="intro"><div class="wrap narrow stack">
 <p class="eyebrow">台中・北屯｜住宅デベロッパー</p><h1>家族が集う、いつもの日々。</h1>
@@ -152,7 +148,7 @@ T["ja"]["index"] = ("新聚發建設｜台中・北屯の住宅デベロッパ�
 <a class="btn" href="works.html">聚社區を見る</a></div></div></section>""")
 
 T["ja"]["works"] = ("聚社區｜台中・太原駅徒歩約3分 新築エレベーター付き一戸建て・店舗｜新聚發建設",
-    "台中市北屯区北安街「聚社區」。新築・地上5階エレベーター付き一戸建て、EV充電設備、寝室5・バス6（スイート3室）、1階駐車2台。太原駅から徒歩約3分。10m道路沿いの店舗併用住宅あり。", f"""
+    "台中市北屯区北安街「聚社區」。新築・地上5階エレベーター付き一戸建て、EV充電器設置可能、寝室5・バス6（スイート3室）、1階駐車2台。太原駅から徒歩約3分。10m道路沿いの店舗併用住宅あり。", f"""
 <figure class="full"><img src="assets/entrance.jpg" alt="聚社區 エントランスと庭" width="1800" height="1078"></figure>
 <section class="intro"><div class="wrap narrow stack">
 <p class="eyebrow">プロジェクト01｜台中市北屯区北安街</p><h1>聚社區</h1>
@@ -164,28 +160,28 @@ T["ja"]["works"] = ("聚社區｜台中・太原駅徒歩約3分 新築エレベ
 <figure><img src="assets/lane_day.jpg" alt="昼の路地" width="1800" height="1350" loading="lazy"></figure>
 </div><p class="cap">すべて実景写真</p></div></section>
 <section><div class="wrap stack" style="gap:32px">
-<div class="stack narrow"><p class="eyebrow">販売中</p><h2>店舗2戸・住宅2戸</h2><p>価格はお問い合わせください。1坪＝約3.3㎡。</p></div>
+<div class="stack narrow"><p class="eyebrow">販売中｜地主保留住戸</p><h2>Aタイプ・Dタイプ</h2><p>延床 約100～110坪。価格はお問い合わせください。1坪＝約3.3㎡。面積は権利証・契約書が優先します。</p></div>
 <div class="units">{units_html("ja")}</div>
-<dl class="spec">{spec_html([("間取り","寝室5・バス6（スイート3室）"),("階数","地上5階＋塔屋"),("駐車場","1階 平面2台"),("設備","エレベーター・EV充電設備")])}</dl></div></section>
+<dl class="spec">{spec_html([("間取り","寝室5・バス6（スイート3室）"),("階数","地上5階＋塔屋"),("駐車場","1階 平面2台"),("設備","エレベーター・EV充電器設置可能")])}</dl></div></section>
 <section><div class="wrap feature" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-<a class="unit" href="plans.html" style="text-decoration:none"><p class="tag">D2タイプ｜1階〜屋上</p><p class="no">間取り図 →</p><p>タップで拡大</p></a>
+<a class="unit" href="plans.html" style="text-decoration:none"><p class="tag">Dタイプ｜1階〜屋上</p><p class="no">間取り図 →</p><p>タップで拡大</p></a>
 <a class="unit" href="renders.html" style="text-decoration:none"><p class="tag">イメージ</p><p class="no">3Dパース →</p><p>店舗と住宅</p></a>
 <a class="unit" href="../3d/?lang=ja" style="text-decoration:none"><p class="tag">イメージ</p><p class="no">3D 360°ビュー →</p><p>ドラッグで回転・昼夜切替</p></a>
 </div></section>
 <section><div class="wrap stack" style="gap:24px">
 <div class="stack narrow"><p class="eyebrow">ロケーション</p><h2>駅に近く、家族にも近く。</h2>
-<p>太原駅 徒歩約3分｜高速鉄道台中駅 在来線で約15分｜学区：北屯小学校・三光中学校</p></div>
+<p>太原駅 徒歩約3分｜高速鉄道台中駅 約18分（徒歩＋在来線）｜台北 約1.5時間｜学区：北屯小学校・三光中学校</p></div>
 <figure style="margin:0"><picture><source media="(max-width:720px)" srcset="assets/map_tall.jpg"><img src="assets/map_wide.jpg" alt="位置図" width="1920" height="1080" loading="lazy"></picture><figcaption class="cap">位置イメージ図（縮尺不定）｜地図データ © OpenStreetMap 貢献者｜時間は目安</figcaption></figure></div></section>
 <section><div class="wrap narrow stack" style="gap:0">
-<details class="fold"><summary>詳細仕様</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("間口","約6m"),("エレベーター","永大（Yungtay）"),("水回り","TOTO"),("建材","大理石"),("設計","嵐建築師事務所")])}</dl></div></details>
+<details class="fold"><summary>詳細仕様</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("間口","約6m"),("エレベーター","永大（Yungtay）"),("水回り","TOTO"),("建材","花崗岩"),("設計","嵐建築師事務所")])}</dl></div></details>
 <details class="fold"><summary>周辺環境</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("国道74号快速道路","車で約7分"),("台中市立老人リハビリ総合病院（中国医薬大学運営）","車で約10分"),("コストコ北台中店","車で約10分"),("漢神洲際百貨","車で約15分"),("商店街","太原路・昌平路・北屯路")])}</dl></div></details>
-<details class="fold"><summary>よくある質問</summary><div><dl class="faq"><dt>新築ですか？</dt><dd>はい。完成済みのため、実際の住戸をご内覧いただけます。</dd><dt>EV充電設備はありますか？</dt><dd>はい。EV充電設備があり、1階に平面駐車場2台分があります。</dd><dt>店舗として営業できますか？</dt><dd>10m道路に面した8号・10号は店舗で、営業が可能です。</dd><dt>価格は？</dt><dd>LINE（ID：tim0108）でお問い合わせください。日本語で対応いたします。</dd></dl></div></details>
+<details class="fold"><summary>よくある質問</summary><div><dl class="faq"><dt>新築ですか？</dt><dd>はい。完成済みのため、実際の住戸をご内覧いただけます。</dd><dt>EV充電設備はありますか？</dt><dd>駐車スペースにEV充電器を設置できるよう準備済みです（各メーカー規格に合わせ、オーナー様にて設置）。1階に平面駐車場2台分があります。</dd><dt>店舗として営業できますか？</dt><dd>10m道路に面したAタイプは店舗で、営業が可能です。</dd><dt>価格は？</dt><dd>LINE（ID：tim0108）でお問い合わせください。日本語で対応いたします。</dd></dl></div></details>
 </div></section>""")
 
-T["ja"]["plans"] = ("間取り図｜聚社區 D2タイプ｜新聚發建設",
-    "聚社區 D2タイプの間取り図。1階駐車2台、寝室5・バス6、地上5階＋塔屋。タップで拡大。契約図面が優先します。", f"""
+T["ja"]["plans"] = ("間取り図｜聚社區 Dタイプ｜新聚發建設",
+    "聚社區 Dタイプの間取り図。1階駐車2台、寝室5・バス6、地上5階＋塔屋。タップで拡大。契約図面が優先します。", f"""
 <section><div class="wrap narrow stack" style="gap:16px">
-<p class="eyebrow">聚社區｜D2タイプ</p><h1>間取り図</h1>
+<p class="eyebrow">聚社區｜Dタイプ</p><h1>間取り図</h1>
 <p>画像をタップすると大きく表示されます。スマートフォンではピンチで拡大できます。</p>
 <p class="note">間取りは契約図面に準じます。家具配置はイメージです。</p></div></section>
 <section style="padding-top:0"><div class="wrap narrow zoom">
