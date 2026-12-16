@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D 環繞看屋｜聚社區｜新聚發建設</title>
-<meta name="description" content="聚社區 3D 外觀環繞：拖曳旋轉、白天黃昏夜晚切換。3D 為模擬示意。">
+<meta name="description" content="聚社區 3D 環繞看屋：拖曳旋轉、白天黃昏夜晚切換，選戶別與樓層看娃娃屋室內。3D 為模擬示意。">
 <link rel="canonical" href="https://sinjufa.github.io/3d/">
 <link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="dollhouse.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Noto+Sans+TC:wght@400;500&display=swap">
 <style>
 /* 版面：全幅 3D 畫布，左上標題，底部時段切換；單一視覺世界，不分深淺主題 */
@@ -48,9 +49,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/meshoptimizer@0.18.1/meshopt_decoder.js"></script>
 <script src="edits.js"></script>
+<script src="context.data.js"></script>
+<script src="context.js"></script>
+<script src="sold.js"></script>
 <script>
 // 語言：?lang=en / ?lang=ja（官網英日文頁的按鈕會帶這個參數）
-(function(){const L=(new URLSearchParams(location.search).get('lang')||'zh').toLowerCase();
+(function(){const L=(new URLSearchParams(location.search).get('lang')||'zh').toLowerCase();window.LANG=(L==='en'||L==='ja')?L:'zh';
 const T={en:{h1:'Ju Residence',sub:'Beitun, Taichung · 3D 360° view',back:'← Back to Ju Residence',tag:'Illustrative',day:'Day',dusk:'Dusk',night:'Night',auto:'Auto-rotate',hint:'Drag to rotate. Scroll or pinch to zoom. Rotation resumes when you let go.',load:'Loading 3D model',fail:'Could not load. Please refresh.',title:'3D 360° View｜Ju Residence｜Sinjufa'},
  ja:{h1:'聚社區',sub:'台中・北屯 · 3D 360°ビュー',back:'← 聚社區に戻る',tag:'イメージ',day:'昼',dusk:'夕方',night:'夜',auto:'自動回転',hint:'ドラッグで回転、スクロールまたはピンチで拡大・縮小。指を離すと自動回転に戻ります。',load:'3Dモデルを読み込み中',fail:'読み込めませんでした。再読み込みしてください。',title:'3D 360°ビュー｜聚社區｜新聚發建設'}}[L];
 window.T_FAIL=T?T.fail:'載入失敗，請重新整理';
@@ -86,7 +90,7 @@ const NIGHT={value:0};const GLASS=[];
 function glow(m){m.onBeforeCompile=sh=>{sh.uniforms.uNight=NIGHT;sh.vertexShader='varying float vWY;\n'+sh.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n vWY=(modelMatrix*vec4(transformed,1.)).y;');
  sh.fragmentShader='uniform float uNight;varying float vWY;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
  float lum=dot(diffuseColor.rgb,vec3(.299,.587,.114));float sat=max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b)-min(min(diffuseColor.r,diffuseColor.g),diffuseColor.b);
- float gm=(1.-smoothstep(.035,.07,lum))*(1.-smoothstep(.03,.07,sat))*step(.004,lum)*step(2.6,vWY);totalEmissiveRadiance+=vec3(1.,.62,.30)*gm*uNight*.85;`);};}
+ float gm=(1.-smoothstep(.035,.07,lum))*(1.-smoothstep(.03,.07,sat))*step(.004,lum)*step(5.2,vWY);totalEmissiveRadiance+=vec3(1.,.62,.30)*gm*uNight*.18;`);};}
 const K={day:{top:0x255fa8,hor:0xa9c4dc,bot:0x8f8a80,sun:0xfff1dc,sunI:1.35,hemiS:0xcfe0f2,hemiG:0x5d5547,hemiI:.55,el:48,az:215,fog:0xc4d4e2,exp:.74,win:0,lamp:0,stars:0},
  dusk:{top:0x24345f,hor:0xe9935a,bot:0x4a3c33,sun:0xff9a55,sunI:1.1,hemiS:0xd9a07c,hemiG:0x3a2e28,hemiI:.38,el:7,az:250,fog:0xb98466,exp:.9,win:.55,lamp:.6,stars:0},
  night:{top:0x040817,hor:0x16213a,bot:0x07080c,sun:0x9fb4ff,sunI:.08,hemiS:0x2c3a5c,hemiG:0x08090d,hemiI:.12,el:38,az:120,fog:0x0e1422,exp:.75,win:1,lamp:1,stars:1}};
@@ -96,7 +100,7 @@ function applyK(k){skyU.top.value.copy(k.top);skyU.hor.value.copy(k.hor);skyU.bo
  const el=k.el*Math.PI/180,az=k.az*Math.PI/180;const d=new THREE.Vector3(Math.cos(el)*Math.sin(az),Math.sin(el),Math.cos(el)*Math.cos(az));
  skyU.sunDir.value.copy(d);skyU.sunCol.value.copy(k.sun).multiplyScalar(k.stars>0.5?0.15:1);sun.position.copy(sun.target.position).addScaledVector(d,150);sun.color.copy(k.sun);sun.intensity=k.sunI;
  hemi.color.copy(k.hemiS);hemi.groundColor.copy(k.hemiG);hemi.intensity=k.hemiI;S.fog.color.copy(k.fog);R.toneMappingExposure=k.exp;
- for(const g of GLASS){g.emissive.setHex(0xffc27a);g.emissiveIntensity=k.win*1.3;}wash.intensity=k.lamp*1.6;for(const l of lampL)l.intensity=k.lamp*1.1;NIGHT.value=k.win;groundMat.color.setScalar(lerp(.55,.08,k.win));for(const f of (window.NIGHT_HOOK||[]))f(k);}
+ for(const g of GLASS){g.emissive.setHex(0xffc27a);g.emissiveIntensity=k.win*.85;}wash.intensity=0;/* 2026-11-26 Tim：立面投光燈不自然 → 關掉，改成窗戶透光（sold.js windowGlow） */for(const l of lampL)l.intensity=k.lamp*1.1;NIGHT.value=k.win;groundMat.color.setScalar(lerp(.55,.08,k.win));for(const f of (window.NIGHT_HOOK||[]))f(k);}
 let cur='day',from=K.day,to=K.day,mixT=1;
 function setMode(m){if(m===cur)return;from=mixK(from,to,Math.min(mixT,1));to=K[m];mixT=0;cur=m;document.querySelectorAll('.seg [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===m));}
 document.querySelectorAll('.seg [data-k]').forEach(b=>b.onclick=()=>setMode(b.dataset.k));
@@ -115,4 +119,7 @@ function tick(now){requestAnimationFrame(tick);const dtR=(now-last)/1000,dt=Math
  mixT=Math.min(1,mixT+dtR*.7);applyK(mixK(from,to,mixT*mixT*(3-2*mixT)));
  idle+=dt;orbit.autoRotate=auto&&idle>0;orbit.autoRotateSpeed=.5;orbit.update();R.render(S,cam);}
 requestAnimationFrame(tick);
-</script></body></html>
+</script>
+<script src="interior.js"></script>
+<script src="dollhouse.js"></script>
+</body></html>

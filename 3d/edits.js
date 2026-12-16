@@ -38,18 +38,18 @@ const WARM=0xffc97a;
 const glowMat=()=>new THREE.MeshBasicMaterial({color:0xffb860,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
 const GLOWS=[],EMIS=[];
 let HALO=null;function haloTex(){if(HALO)return HALO;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,200,120,1)');r.addColorStop(.35,'rgba(255,180,90,.45)');r.addColorStop(1,'rgba(255,160,60,0)');g.fillStyle=r;g.fillRect(0,0,128,128);HALO=new THREE.CanvasTexture(c);return HALO;}
-function glowCone(x,y,z,len,r,up){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex(),color:0xffc27a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(r*2.2,len*.9,1);sp.position.set(x,y+(up?len*.38:-len*.38),z);S.add(sp);GLOWS.push([sp,.55]);}
+function glowCone(x,y,z,len,r,up,op){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex(),color:0xffc27a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.set(r*2.2,len*.9,1);sp.position.set(x,y+(up?len*.38:-len*.38),z);S.add(sp);GLOWS.push([sp,op||.55]);}
 // 1) 壁燈：120×240×108 mm，上下出光
 function wallLamp(x,y,z,face){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(.12,.24,.108),new THREE.MeshStandardMaterial({color:0x2a2c30,roughness:.5,metalness:.4}));g.add(body);
- const capM=new THREE.MeshStandardMaterial({color:0xfff2d0,emissive:WARM,emissiveIntensity:0});EMIS.push([capM,2.5]);
+ const capM=new THREE.MeshStandardMaterial({color:0xfff2d0,emissive:WARM,emissiveIntensity:0});EMIS.push([capM,1.5]);
  for(const s of [1,-1]){const c=new THREE.Mesh(new THREE.BoxGeometry(.10,.012,.09),capM);c.position.y=s*.121;g.add(c);}
  g.position.set(x,y,z);g.rotation.y=face==='w'?0:face==='e'?Math.PI:face==='n'?Math.PI/2:-Math.PI/2;S.add(g);
- const ox=face==='w'?-.04:face==='e'?.04:0,oz=face==='n'?-.06:face==='s'?.06:0;glowCone(x+ox,y+.13,z+oz,1.3,.42,true);glowCone(x+ox,y-.13,z+oz,1.6,.5,false);}
+ const ox=face==='w'?-.04:face==='e'?.04:0,oz=face==='n'?-.06:face==='s'?.06:0;glowCone(x+ox,y+.13,z+oz,1.5,.55,true,.32);glowCone(x+ox,y-.13,z+oz,1.9,.65,false,.32);}   // 2026-11-26 Tim：柔光
 // 2) 庭園壁燈：Φ120×37 mm 圓盤，上下出光，裝在植栽牆上
 function gardenLamp(x,y,z){const g=new THREE.Group();const disc=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.037,24),new THREE.MeshStandardMaterial({color:0x2a2c30,roughness:.5,metalness:.4}));disc.rotation.x=Math.PI/2;g.add(disc);
- const capM=new THREE.MeshStandardMaterial({color:0xfff2d0,emissive:WARM,emissiveIntensity:0});EMIS.push([capM,2.5]);
+ const capM=new THREE.MeshStandardMaterial({color:0xfff2d0,emissive:WARM,emissiveIntensity:0});EMIS.push([capM,1.5]);
  for(const s of [1,-1]){const c=new THREE.Mesh(new THREE.BoxGeometry(.07,.008,.03),capM);c.position.set(0,s*.058,-.012);g.add(c);}
- g.position.set(x,y,z);S.add(g);glowCone(x,y+.06,z-.03,.9,.35,true);glowCone(x,y-.06,z-.03,.7,.35,false);}
+ g.position.set(x,y,z);S.add(g);glowCone(x,y+.06,z-.03,1.1,.45,true,.3);glowCone(x,y-.06,z-.03,.9,.45,false,.3);}
 // 3) 聚 招牌：Φ62.4 cm，金色發光、字不發光
 function sign(x,y,z){{let pm=null;MODEL.traverse(o=>{if(!pm&&o.isMesh&&o.material.name==='[Polished Concrete Old]')pm=o.material;});const fill=new THREE.Mesh(new THREE.BoxGeometry(.5,.8,1.1),pm||new THREE.MeshStandardMaterial({color:0x9a978f,roughness:.9}));fill.position.set(.48,y-.1,-.92);S.add(fill);}const tl=new THREE.TextureLoader();const map=tl.load('sign.png'),em=tl.load('sign_e.png');map.encoding=THREE.sRGBEncoding;em.encoding=THREE.sRGBEncoding;
  
@@ -82,14 +82,18 @@ function station(){const g=new THREE.Group();const X0=150,L=130,Z0=-70;const bod
 window.NIGHT_HOOK.push(k=>{for(const [m,i] of EMIS)m.emissiveIntensity=i*k.lamp;for(const [g,o] of GLOWS)g.material.opacity=o*k.lamp;});
 function addLightsAndSite(){
  // 壁燈：車道兩側柱子（前排西面、後排西面），高約 2.1 m
- for(const x of [11.5,17,22,28,33.5,36.2,38.5,40.2])wallLamp(x,GY+2.0,-7.95,'s');  // 8 盞，右棟每根柱子，面向步道
+ // 2026-11-24 寫實版修正：原本 17、28、36.2、38.5、40.2 浮在車庫門洞或柱外，33.5 埋在柱內。改成貼在每根柱子正面中央（柱面 z=-7.88，燈體深 0.108 → 中心 -7.826）
+ wallLamp(11.5,GY+2.0,-7.95,'s');
+ for(const x of [16.59,22.09,27.6,33.595,39.59])wallLamp(x,GY+2.0,-7.826,'s');
+ // 2026-11-26 Tim：南排 2 號、2-1 號一樓柱子也補壁燈（大理石柱正面中央，模型實測柱面 z=-1.57）
+ for(const x of [27.52,33.52,39.52])wallLamp(x,GY+2.0,-1.624,'n');
  // 庭園壁燈：右側植栽牆（z≈+1.25），每棵樹後面一盞
  for(const x of [12,15,18,21])gardenLamp(x,GY+.6,-0.30);
  // 招牌：大門右柱西面，取代百葉窗
  sign(.12,GY+2.35,-.92);
- // 鄰宅（透明＋白邊）：南側鄰地、西側對面、北側
- let k=0;for(let x=1;x<40;x+=6.5){ghostHouse(x,2.2,x+6,10,2+(k++%2));}
- for(let x=1;x<40;x+=7){ghostHouse(x,12,x+6.4,20,2+((k++)%3===0?1:0));}
- for(let z=-40;z<30;z+=8){ghostHouse(-46,z,-33,z+7.4,2+(k++%2));}
- for(let x=-30;x<45;x+=8){ghostHouse(x,-36,x+7.4,-24,2+(k++%3===0?1:0));}
- station();}
+ // 2026-11-26 Tim：透明鄰宅、示意車站換成 context.js（OSM＋衛星圖：白色房子、道路、路燈、樹、太原車站）
+ // 2026-11-26 Tim：已售出戶（2、6、6-1、6-2 號＝B1、B2、D1、D3）窗戶掛白色窗簾（sold.js）
+ if(window.splitRailGlass)splitRailGlass();   // 陽台欄杆玻璃：不發光、不掛窗簾
+ if(window.applySoldCurtains)applySoldCurtains();
+ if(window.windowGlow)windowGlow();   // 夜晚窗戶透光
+ if(window.buildContext)buildContext();else{let k=0;for(let x=1;x<40;x+=6.5){ghostHouse(x,2.2,x+6,10,2+(k++%2));}station();}}
