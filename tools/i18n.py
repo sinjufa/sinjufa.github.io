@@ -65,7 +65,7 @@ T["en"]["works"] = ("Ju Residence｜New Elevator Townhouses near Taiyuan Station
 <figure><img src="assets/lane_day.jpg" alt="Lane by day" width="1800" height="1350" loading="lazy"></figure>
 </div><p class="cap">All actual photos</p></div></section>
 <section><div class="wrap stack" style="gap:32px">
-<div class="stack narrow"><p class="eyebrow">Available now｜Landowner-reserved units</p><h2>Type A・Type D</h2><p>Floor area approx. 100–110 ping. Please contact us for prices. 1 ping ≈ 3.3 m². Areas per title deed and contract.</p></div>
+<div class="stack narrow"><p class="eyebrow">Available now｜Landowner-reserved units</p><h2>Type A・Type D</h2><p>Floor area approx. 100–110 ping. From approx. NT$520,000 per ping (floor area). 1 ping ≈ 3.3 m². Areas per title deed and contract.</p></div>
 <div class="units">{units_html("en")}</div>
 <dl class="spec">{spec_html([("Layout","5 bed / 6 bath (3 en-suites)"),("Floors","5 floors + roof structure"),("Parking","2 spaces, ground floor"),("Facilities","Elevator・EV-charger-ready")])}</dl></div></section>
 <section><div class="wrap feature" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
@@ -80,7 +80,7 @@ T["en"]["works"] = ("Ju Residence｜New Elevator Townhouses near Taiyuan Station
 <section><div class="wrap narrow stack" style="gap:0">
 <details class="fold"><summary>Full specifications</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("Frontage","approx. 6 m"),("Elevator","Yungtay"),("Bathrooms","TOTO"),("Materials","Granite"),("Architect","嵐建築師事務所")])}</dl></div></details>
 <details class="fold"><summary>Nearby</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("Expressway 74","approx. 7 min drive"),("Taichung Municipal Geriatric Rehabilitation Hospital (run by China Medical University)","approx. 10 min drive"),("Costco North Taichung","approx. 10 min drive"),("Hanshin Department Store, Taichung","approx. 15 min drive"),("Shopping streets","Taiyuan Rd.・Changping Rd.・Beitun Rd.")])}</dl></div></details>
-<details class="fold"><summary>FAQ</summary><div><dl class="faq"><dt>Is it newly built?</dt><dd>Yes. Ju Residence is completed and you can book a viewing of the actual homes.</dd><dt>Is there EV charging?</dt><dd>Parking spaces are prepared for EV charger installation (installed by the owner, to suit each brand). 2 parking spaces on the ground floor.</dd><dt>Can the shops be used for business?</dt><dd>Type A units, facing the 10 m road, are shop units where business use is permitted.</dd><dt>How much?</dt><dd>Please contact us on LINE: tim0108.</dd></dl></div></details>
+<details class="fold"><summary>FAQ</summary><div><dl class="faq"><dt>Is it newly built?</dt><dd>Yes. Ju Residence is completed and you can book a viewing of the actual homes.</dd><dt>Is there EV charging?</dt><dd>Parking spaces are prepared for EV charger installation (installed by the owner, to suit each brand). 2 parking spaces on the ground floor.</dd><dt>Can the shops be used for business?</dt><dd>Type A units, facing the 10 m road, are shop units where business use is permitted.</dd><dt>How much?</dt><dd>From approx. NT$520,000 per ping (floor area). Details on LINE: tim0108.</dd></dl></div></details>
 </div></section>""")
 
 T["en"]["plans"] = ("Floor Plans｜Ju Residence Type D, 5 Bed 6 Bath｜Sinjufa",
@@ -160,7 +160,7 @@ T["ja"]["works"] = ("聚社區｜台中・太原駅徒歩約3分 新築エレベ
 <figure><img src="assets/lane_day.jpg" alt="昼の路地" width="1800" height="1350" loading="lazy"></figure>
 </div><p class="cap">すべて実景写真</p></div></section>
 <section><div class="wrap stack" style="gap:32px">
-<div class="stack narrow"><p class="eyebrow">販売中｜地主保留住戸</p><h2>Aタイプ・Dタイプ</h2><p>延床 約100～110坪。価格はお問い合わせください。1坪＝約3.3㎡。面積は権利証・契約書が優先します。</p></div>
+<div class="stack narrow"><p class="eyebrow">販売中｜地主保留住戸</p><h2>Aタイプ・Dタイプ</h2><p>延床 約100～110坪。坪単価 約52万台湾ドル～（延床面積で計算）。1坪＝約3.3㎡。面積は権利証・契約書が優先します。</p></div>
 <div class="units">{units_html("ja")}</div>
 <dl class="spec">{spec_html([("間取り","寝室5・バス6（スイート3室）"),("階数","地上5階＋塔屋"),("駐車場","1階 平面2台"),("設備","エレベーター・EV充電器設置可能")])}</dl></div></section>
 <section><div class="wrap feature" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
@@ -175,7 +175,7 @@ T["ja"]["works"] = ("聚社區｜台中・太原駅徒歩約3分 新築エレベ
 <section><div class="wrap narrow stack" style="gap:0">
 <details class="fold"><summary>詳細仕様</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("間口","約6m"),("エレベーター","永大（Yungtay）"),("水回り","TOTO"),("建材","花崗岩"),("設計","嵐建築師事務所")])}</dl></div></details>
 <details class="fold"><summary>周辺環境</summary><div><dl class="spec" style="grid-template-columns:1fr">{spec_html([("国道74号快速道路","車で約7分"),("台中市立老人リハビリ総合病院（中国医薬大学運営）","車で約10分"),("コストコ北台中店","車で約10分"),("漢神洲際百貨","車で約15分"),("商店街","太原路・昌平路・北屯路")])}</dl></div></details>
-<details class="fold"><summary>よくある質問</summary><div><dl class="faq"><dt>新築ですか？</dt><dd>はい。完成済みのため、実際の住戸をご内覧いただけます。</dd><dt>EV充電設備はありますか？</dt><dd>駐車スペースにEV充電器を設置できるよう準備済みです（各メーカー規格に合わせ、オーナー様にて設置）。1階に平面駐車場2台分があります。</dd><dt>店舗として営業できますか？</dt><dd>10m道路に面したAタイプは店舗で、営業が可能です。</dd><dt>価格は？</dt><dd>LINE（ID：tim0108）でお問い合わせください。日本語で対応いたします。</dd></dl></div></details>
+<details class="fold"><summary>よくある質問</summary><div><dl class="faq"><dt>新築ですか？</dt><dd>はい。完成済みのため、実際の住戸をご内覧いただけます。</dd><dt>EV充電設備はありますか？</dt><dd>駐車スペースにEV充電器を設置できるよう準備済みです（各メーカー規格に合わせ、オーナー様にて設置）。1階に平面駐車場2台分があります。</dd><dt>店舗として営業できますか？</dt><dd>10m道路に面したAタイプは店舗で、営業が可能です。</dd><dt>価格は？</dt><dd>坪単価 約52万台湾ドル～（延床面積で計算）。詳しくはLINE（ID：tim0108）でお問い合わせください。日本語で対応いたします。</dd></dl></div></details>
 </div></section>""")
 
 T["ja"]["plans"] = ("間取り図｜聚社區 Dタイプ｜新聚發建設",
