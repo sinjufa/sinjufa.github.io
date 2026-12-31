@@ -293,9 +293,22 @@ def page_url(key, lang="zh"):
     return BASE_URL + p
 
 
+SRCSET = {"facade": 1968, "entrance": 2400, "garden_day": 2400, "garden_night": 2400, "lane_day": 2400, "lane_night": 2362}
+
+
+def add_srcset(html):
+    # 實景照有 2400px 主圖＋1200px 手機版（2026-12-31 圖片翻新）
+    for n, w in SRCSET.items():
+        html = html.replace(f'<img src="assets/{n}.jpg"',
+                            f'<img src="assets/{n}.jpg" srcset="assets/{n}_sm.jpg 1200w, assets/{n}.jpg {w}w" sizes="100vw"')
+    return html
+
+
 def fix_assets(html, lang):
+    html = add_srcset(html)
     if not LANGS[lang][0]:
         return html
+    html = html.replace(" 1200w, assets/", " 1200w, ../assets/")
     for a in ('src="assets/', 'href="assets/', 'srcset="assets/'):
         html = html.replace(a, a.replace("assets/", "../assets/"))
     return html
