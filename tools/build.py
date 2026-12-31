@@ -293,7 +293,7 @@ def page_url(key, lang="zh"):
     return BASE_URL + p
 
 
-SRCSET = {"facade": 1968, "entrance": 2400, "garden_day": 2400, "garden_night": 2400, "lane_day": 2400, "lane_night": 2362}
+SRCSET = {"facade": 1968, "entrance": 2400, "garden_day": 2400, "garden_night": 2336, "lane_day": 2400, "lane_night": 2362}
 
 
 def add_srcset(html):
